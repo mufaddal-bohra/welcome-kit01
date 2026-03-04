@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Kit</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f5f7fa;
+}
+
+header{
+    background:#2c6bed;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    padding:30px;
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+button{
+    background:#2c6bed;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e4ec9;
+}
+
+.calendar{
+    display:none;
+    margin-top:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    text-align:center;
+    padding:10px;
+    border:1px solid #ddd;
+}
+
+th{
+    background:#2c6bed;
+    color:white;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+<h1>Welcome to Your Digital Welcome Kit</h1>
+<p>Everything you need to get started</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📅 Academic Calendar</h2>
+<p>Check important academic dates and events.</p>
+
+<button onclick="toggleCalendar()">View Calendar</button>
+
+<div class="calendar" id="calendar">
+
+<h3 id="monthYear"></h3>
+
+<table>
+<thead>
+<tr>
+<th>Sun</th>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+</tr>
+</thead>
+
+<tbody id="calendarBody">
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+
+<div class="card">
+<h2>❓ Frequently Asked Questions</h2>
+<ul>
+<li>How do I check attendance?</li>
+<li>Where can I submit assignments?</li>
+<li>How do I contact faculty?</li>
+<li>Where is the campus map?</li>
+</ul>
+</div>
+
+
+<div class="card">
+<h2>📞 Support Contacts</h2>
+<p><strong>Student Support:</strong> support@college.edu</p>
+<p><strong>Counselor:</strong> counselor@college.edu</p>
+<p><strong>Buddy System Coordinator:</strong> buddy@college.edu</p>
+</div>
+
+</div>
+
+
+<script>
+
+function toggleCalendar(){
+    const cal = document.getElementById("calendar");
+    if(cal.style.display === "none"){
+        cal.style.display = "block";
+        generateCalendar();
+    }else{
+        cal.style.display = "none";
+    }
+}
+
+function generateCalendar(){
+
+    const date = new Date();
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const lastDate = new Date(year, month + 1, 0).getDate();
+
+    const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    document.getElementById("monthYear").innerText =
+    monthNames[month] + " " + year;
+
+    let table = document.getElementById("calendarBody");
+    table.innerHTML = "";
+
+    let row = document.createElement("tr");
+
+    for(let i=0;i<firstDay;i++){
+        row.appendChild(document.createElement("td"));
+    }
+
+    for(let day=1; day<=lastDate; day++){
+
+        if(row.children.length === 7){
+            table.appendChild(row);
+            row = document.createElement("tr");
+        }
+
+        let cell = document.createElement("td");
+        cell.innerText = day;
+
+        row.appendChild(cell);
+    }
+
+    table.appendChild(row);
+
+}
+
+</script>
+
+</body>
+</html>
